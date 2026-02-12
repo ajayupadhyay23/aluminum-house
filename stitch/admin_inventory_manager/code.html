@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Inventory Manager | Aluminum Factory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-50">
+<div class="p-6">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-icons text-3xl">precision_manufacturing</span>
+<h1 class="font-bold text-xl tracking-tight">ALU-CORE</h1>
+</div>
+</div>
+<nav class="mt-4 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-lg transition-colors" href="#">
+<span class="material-icons">dashboard</span>
+<span class="font-medium">Inventory Manager</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons">analytics</span>
+<span class="font-medium">Sales Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons">local_shipping</span>
+<span class="font-medium">Suppliers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons">settings</span>
+<span class="font-medium">System Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 p-8">
+<!-- Header -->
+<header class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-2xl font-bold">Inventory Management</h2>
+<p class="text-slate-500 text-sm">Real-time control over factory stock and wholesale pricing.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary/10 text-primary px-4 py-2 rounded-lg font-medium hover:bg-primary/20 transition-all flex items-center gap-2">
+<span class="material-icons text-sm">file_download</span>
+                    Export CSV
+                </button>
+<button class="bg-primary text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-icons text-sm">add</span>
+                    New Material
+                </button>
+</div>
+</header>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-sm font-medium">Total Stock Value</p>
+<h3 class="text-2xl font-bold mt-1">$1,284,500</h3>
+</div>
+<div class="p-2 bg-blue-50 dark:bg-blue-900/30 text-primary rounded-lg">
+<span class="material-icons">account_balance_wallet</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-emerald-500 text-xs font-bold">
+<span class="material-icons text-sm">trending_up</span>
+                    +12.5% from last month
+                </div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-sm font-medium">Low Stock Alerts</p>
+<h3 class="text-2xl font-bold mt-1 text-red-500">14 Items</h3>
+</div>
+<div class="p-2 bg-red-50 dark:bg-red-900/30 text-red-500 rounded-lg">
+<span class="material-icons">notification_important</span>
+</div>
+</div>
+<p class="mt-4 text-slate-400 text-xs italic leading-tight">Requires immediate restock from primary suppliers.</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-sm font-medium">Pending Price Updates</p>
+<h3 class="text-2xl font-bold mt-1">8 SKU's</h3>
+</div>
+<div class="p-2 bg-amber-50 dark:bg-amber-900/30 text-amber-500 rounded-lg">
+<span class="material-icons">update</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-slate-500 text-xs">
+<span class="material-icons text-sm">schedule</span>
+                    Last change 2 hours ago
+                </div>
+</div>
+</div>
+<!-- Inventory List Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<!-- Filter & Search Toolbar -->
+<div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg">All Stock</button>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium rounded-lg hover:bg-slate-200 transition-colors flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-800"></span> Wooden
+                    </button>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium rounded-lg hover:bg-slate-200 transition-colors flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span> Silver
+                    </button>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium rounded-lg hover:bg-slate-200 transition-colors flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span> Color
+                    </button>
+</div>
+<div class="relative w-full max-w-xs">
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary text-sm" placeholder="Search SKU or material..." type="text"/>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4 font-bold"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></th>
+<th class="px-6 py-4">Material Info</th>
+<th class="px-6 py-4">Grade/Alloy</th>
+<th class="px-6 py-4">Dimensions</th>
+<th class="px-6 py-4">Current Stock</th>
+<th class="px-6 py-4">Wholesale Price</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-4"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-amber-100 flex items-center justify-center text-amber-700">
+<span class="material-icons">texture</span>
+</div>
+<div>
+<p class="font-bold text-sm">AL-WD-8022</p>
+<p class="text-xs text-slate-500 italic">Oak Finish Profile</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">6063-T5</td>
+<td class="px-6 py-4 text-sm text-slate-500">100mm x 25mm x 6m</td>
+<td class="px-6 py-4">
+<div class="w-24 bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mt-2">
+<div class="bg-emerald-500 h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+<span class="text-xs font-bold mt-1 block">1,420 kg</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 group">
+<span class="text-sm font-bold">$12.50</span>
+<span class="text-[10px] text-slate-400">/kg</span>
+<button class="opacity-0 group-hover:opacity-100 material-icons text-xs text-primary transition-opacity ml-1">edit</button>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold rounded uppercase">In Stock</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-primary transition-colors">
+<span class="material-icons text-xl">edit_note</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-4"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-200 flex items-center justify-center text-slate-600">
+<span class="material-icons">blur_on</span>
+</div>
+<div>
+<p class="font-bold text-sm">AL-SV-3011</p>
+<p class="text-xs text-slate-500 italic">Satin Anodized Silver</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">6061-T6</td>
+<td class="px-6 py-4 text-sm text-slate-500">50mm x 50mm x 5.8m</td>
+<td class="px-6 py-4">
+<div class="w-24 bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mt-2">
+<div class="bg-red-500 h-1.5 rounded-full" style="width: 12%"></div>
+</div>
+<span class="text-xs font-bold mt-1 block text-red-500">85 kg</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 group">
+<span class="text-sm font-bold">$9.75</span>
+<span class="text-[10px] text-slate-400">/kg</span>
+<button class="opacity-0 group-hover:opacity-100 material-icons text-xs text-primary transition-opacity ml-1">edit</button>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-[10px] font-bold rounded uppercase">Low Stock</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-primary transition-colors">
+<span class="material-icons text-xl">edit_note</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-4"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-icons">format_paint</span>
+</div>
+<div>
+<p class="font-bold text-sm">AL-PC-4050</p>
+<p class="text-xs text-slate-500 italic">Powder Coated RAL 9005</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">6063-T5</td>
+<td class="px-6 py-4 text-sm text-slate-500">20mm x 20mm x 6m</td>
+<td class="px-6 py-4">
+<div class="w-24 bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mt-2">
+<div class="bg-amber-500 h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+<span class="text-xs font-bold mt-1 block">540 kg</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 group">
+<span class="text-sm font-bold">$11.20</span>
+<span class="text-[10px] text-slate-400">/kg</span>
+<button class="opacity-0 group-hover:opacity-100 material-icons text-xs text-primary transition-opacity ml-1">edit</button>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-[10px] font-bold rounded uppercase">Reorder Soon</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-primary transition-colors">
+<span class="material-icons text-xl">edit_note</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<p class="text-xs text-slate-500">Showing 1-10 of 428 materials</p>
+<div class="flex gap-1">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-icons">chevron_left</span></button>
+<button class="w-8 h-8 rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">2</button>
+<button class="w-8 h-8 rounded text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">3</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-icons">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Inline Quick Edit (Floating Sidebar / Panel Mockup) -->
+<div class="fixed right-0 top-0 h-full w-96 bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 z-[60] transform translate-x-0 transition-transform">
+<div class="p-6 h-full flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-bold text-lg">Quick Edit Details</h3>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-400"><span class="material-icons">close</span></button>
+</div>
+<div class="flex-1 overflow-y-auto space-y-6">
+<div class="space-y-4">
+<div class="bg-primary/5 p-4 rounded-xl border border-primary/10">
+<p class="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Selected SKU</p>
+<h4 class="text-xl font-bold">AL-WD-8022</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400">Oak Finish Profile - 6063-T5</p>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase mb-2">Unit Price ($ per kg)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
+<input class="w-full pl-8 pr-4 py-2 border border-slate-200 dark:border-slate-800 rounded-lg focus:ring-primary focus:border-primary dark:bg-slate-800 font-bold" step="0.01" type="number" value="12.50"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase mb-2">Current Stock (kg)</label>
+<input class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-lg focus:ring-primary focus:border-primary dark:bg-slate-800 font-bold" type="number" value="1420"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase mb-2">Description</label>
+<textarea class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-lg focus:ring-primary focus:border-primary dark:bg-slate-800 text-sm" rows="3">Oak wood finish, powder coated. High durability for external architectural use.</textarea>
+</div>
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+<h5 class="text-xs font-bold text-slate-400 uppercase mb-4">Pricing Adjustments</h5>
+<div class="grid grid-cols-2 gap-3">
+<button class="p-3 border border-slate-200 dark:border-slate-800 rounded-lg text-center hover:border-primary hover:text-primary transition-all group">
+<span class="block text-sm font-bold">+5%</span>
+<span class="text-[10px] uppercase text-slate-400 group-hover:text-primary">Global Hike</span>
+</button>
+<button class="p-3 border border-slate-200 dark:border-slate-800 rounded-lg text-center hover:border-primary hover:text-primary transition-all group">
+<span class="block text-sm font-bold">-2%</span>
+<span class="text-[10px] uppercase text-slate-400 group-hover:text-primary">Promo Disc.</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-2 gap-4">
+<button class="px-4 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg font-bold hover:bg-slate-200 transition-colors">Cancel</button>
+<button class="px-4 py-3 bg-primary text-white rounded-lg font-bold hover:opacity-90 transition-all shadow-lg shadow-primary/20">Update SKU</button>
+</div>
+</div>
+</div>
+<!-- Action Log Footer -->
+<footer class="mt-8 flex items-center justify-between py-6 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 bg-slate-300 flex items-center justify-center text-[10px] font-bold">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 bg-primary text-white flex items-center justify-center text-[10px] font-bold">AM</div>
+</div>
+<p class="text-xs text-slate-500">2 Admins currently viewing the inventory manager</p>
+</div>
+<div class="text-xs text-slate-400 italic">
+                Last auto-backup: 14 May 2024, 10:45 AM
+            </div>
+</footer>
+</main>
+<!-- Background Elements -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-20">
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-400/10 blur-[100px] rounded-full"></div>
+</div>
+</body></html>

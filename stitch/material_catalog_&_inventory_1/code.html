@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Material Catalog &amp; Inventory | Alumipro Systems</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#137fec",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-active { border-left: 4px solid #137fec; background-color: rgba(19, 127, 236, 0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col hidden lg:flex">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons">inventory_2</span>
+</div>
+<div>
+<h1 class="font-bold text-lg leading-tight">AlumiPro</h1>
+<p class="text-xs text-slate-500 font-medium">Wholesale Systems</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4">
+<p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Main Menu</p>
+<a class="sidebar-active flex items-center gap-3 px-4 py-3 rounded text-primary font-semibold transition-all" href="#">
+<span class="material-icons text-[20px]">dashboard</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-icons text-[20px]">request_quote</span>
+<span>My Quotes</span>
+<span class="ml-auto bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold">4</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-icons text-[20px]">history</span>
+<span>Order History</span>
+</a>
+<p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-8 mb-2">Categories</p>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-icons text-[20px]">layers</span>
+<span>Sheets &amp; Plates</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-icons text-[20px]">radio_button_checked</span>
+<span>Coils</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-icons text-[20px]">horizontal_rule</span>
+<span>Rods &amp; Bars</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-icons text-[20px]">view_in_ar</span>
+<span>Extrusions</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="bg-primary/5 rounded-xl p-4">
+<p class="text-xs text-slate-500 mb-2">Market LME Index</p>
+<div class="flex items-end gap-2">
+<span class="text-lg font-bold text-slate-800 dark:text-white">$2,442.50</span>
+<span class="text-green-500 text-xs font-bold flex items-center mb-1">
+<span class="material-icons text-[14px]">arrow_upward</span>
+                            1.2%
+                        </span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Top Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 z-10">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary transition-all" placeholder="Search by material, grade, or SKU..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons">notifications</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[10px] flex items-center justify-center rounded-full border-2 border-white dark:border-slate-900 font-bold">3</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-sm font-semibold leading-none mb-1 group-hover:text-primary transition-colors">Global Logistics Ltd.</p>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Enterprise Account</p>
+</div>
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary transition-all" data-alt="Professional business user profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA99rix0SHQSSzY7RsuZ7Fz2blqTTDQYVBI-KJoXauWKRhPncla4n5Hx7LwIQFLi8n7HFpMO3W9QLNJrpIOMzBJ9m-C2sYsmaXrlefD8BXumsi9H_H99fzaNjjlj6RonZ4QAYvi6F-UuAMSP7z25yjlfR38xn3oLsf3rrsaU9oqn4zsihPefr4EmjSQIphu6PAHnk8jvhc2kaSASt8JULen5VCyyxMlqYzKv_iq6hAGyGHklvVZjDkwNubwBraXvWpgxOSo6d09y20"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Body -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-8">
+<!-- Page Title & Quick Filters -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Material Catalog</h2>
+<p class="text-slate-500 text-sm">Real-time inventory and wholesale pricing</p>
+</div>
+<div class="flex gap-2">
+<select class="text-sm border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg focus:ring-primary focus:border-primary">
+<option>Grade: All</option>
+<option>6061 Series</option>
+<option>5052 Series</option>
+<option>7075 Series</option>
+</select>
+<select class="text-sm border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg focus:ring-primary focus:border-primary">
+<option>Status: All</option>
+<option>In Stock Only</option>
+<option>Pre-Order</option>
+</select>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-blue-600 transition-colors">
+<span class="material-icons text-[18px]">add_shopping_cart</span>
+                            Bulk Quote
+                        </button>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="text-slate-500 text-sm font-medium">Sheets (6061)</span>
+<span class="text-primary bg-primary/10 p-1.5 rounded-lg">
+<span class="material-icons text-[20px]">layers</span>
+</span>
+</div>
+<div class="flex items-end gap-2">
+<h3 class="text-xl font-bold">$2,850</h3>
+<span class="text-xs text-slate-400 mb-1">/ metric ton</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="text-slate-500 text-sm font-medium">Rods (7075)</span>
+<span class="text-primary bg-primary/10 p-1.5 rounded-lg">
+<span class="material-icons text-[20px]">horizontal_rule</span>
+</span>
+</div>
+<div class="flex items-end gap-2">
+<h3 class="text-xl font-bold">$3,120</h3>
+<span class="text-xs text-slate-400 mb-1">/ metric ton</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="text-slate-500 text-sm font-medium">Active Items</span>
+<span class="text-primary bg-primary/10 p-1.5 rounded-lg">
+<span class="material-icons text-[20px]">list_alt</span>
+</span>
+</div>
+<h3 class="text-xl font-bold">1,482</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="text-slate-500 text-sm font-medium">Warehouse Cap.</span>
+<span class="text-primary bg-primary/10 p-1.5 rounded-lg">
+<span class="material-icons text-[20px]">warehouse</span>
+</span>
+</div>
+<h3 class="text-xl font-bold">84%</h3>
+</div>
+</div>
+<!-- Catalog Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
+<!-- Material Card 1 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="Stacked aluminum industrial metal sheets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDielgrx5b1u3w0q_JciqnfRNAS2qaHGAa_iAHQHrsq0AeBPaOWPDdiosiDWJREMaUU4_yx3zmADpKySQDHSLPLOS8y8DFKevgbZ88TFkryi3R52yNWeEaHJO-9S3u6vDryQhYSwWnyTKQznjipvTCHS_pjaxpw152xUHOp8TtsfFTT2tlpFzEzua9SgO2h8QvBjpD4bmH8cWtziKpTKg-4q5xc9r6DbWUf7XmssCg40p-YDQp9tuw6fLfazZFiabW6PPmxQINaMQs"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-green-500 text-white text-[10px] font-bold uppercase px-2 py-1 rounded shadow-sm">In Stock</span>
+<span class="bg-slate-900/80 text-white text-[10px] font-bold uppercase px-2 py-1 rounded backdrop-blur-sm">Grade 6061-T6</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white leading-tight">Aluminum Sheet 6061-T6</h4>
+<p class="text-xs text-slate-500 mt-1">Ref: AS-6061-1250-2500</p>
+</div>
+<button class="text-slate-300 hover:text-primary transition-colors">
+<span class="material-icons">favorite_border</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Dimensions</p>
+<p class="text-sm font-semibold">1250 x 2500 mm</p>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Thickness</p>
+<p class="text-sm font-semibold">3.0 mm</p>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-5 mt-auto">
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Current Quote</p>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-bold text-primary">$3,240</span>
+<span class="text-[10px] text-slate-500">/ Ton</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Available</p>
+<p class="text-sm font-bold text-slate-700 dark:text-slate-300">42.5 Tons</p>
+</div>
+</div>
+<div class="mt-6 flex gap-2">
+<button class="flex-1 bg-primary text-white py-2.5 rounded-lg text-sm font-bold hover:bg-blue-600 transition-colors">Add to Quote</button>
+<button class="px-3 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors">
+<span class="material-icons text-[20px] pt-1">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Material Card 2 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="Industrial aluminum metal coil roll" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkU8FX2p5vQbaL2pEkNfN66QE6Jd-yRNme14Papecpkq4NsTlf1XcPJeeYRuS32M1rsTq7i0boYQ0aTjb-pza44Z0YzaY5OAhUD3KPCiurBoWynqpjJEL-dIXCTKqvEVQhFmNqklHo4Kz184HiL_jEwc7RXbzekJjbU7gqDi8AEb-a7BKkw-r3iY5c1VaUgiqq8MW3gcWMEqkZZauEFNNwLWZAGx088yxWbestSUciX_HduNJbqp-K9T5s8g7VJbrMmJkkqiwNOEA"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-green-500 text-white text-[10px] font-bold uppercase px-2 py-1 rounded shadow-sm">In Stock</span>
+<span class="bg-slate-900/80 text-white text-[10px] font-bold uppercase px-2 py-1 rounded backdrop-blur-sm">Grade 5052-H32</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white leading-tight">Marine Grade Coil 5052</h4>
+<p class="text-xs text-slate-500 mt-1">Ref: CO-5052-1000-ROLL</p>
+</div>
+<button class="text-primary transition-colors">
+<span class="material-icons">favorite</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Width</p>
+<p class="text-sm font-semibold">1000 mm</p>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Inner Diameter</p>
+<p class="text-sm font-semibold">508 mm</p>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-5 mt-auto">
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Current Quote</p>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-bold text-primary">$2,980</span>
+<span class="text-[10px] text-slate-500">/ Ton</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Available</p>
+<p class="text-sm font-bold text-slate-700 dark:text-slate-300">118.0 Tons</p>
+</div>
+</div>
+<div class="mt-6 flex gap-2">
+<button class="flex-1 bg-primary text-white py-2.5 rounded-lg text-sm font-bold hover:bg-blue-600 transition-colors">Add to Quote</button>
+<button class="px-3 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors">
+<span class="material-icons text-[20px] pt-1">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Material Card 3 (Out of Stock State) -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-all group opacity-85 hover:opacity-100">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover filter grayscale" data-alt="Polished round aluminum rods and bars" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt28wS72y2CaRsg0dQcL1swvGdoeIEYJRAOLYAQ955tvjBpEVMKqXqOB89_XXnD7p10dqcbYN-mrsQ1VATeR63zRpXLrBfD-ZU0s9BqxCj7VuSQcJN9MnVjeSuHqNTBMcGr_TZL8A2JOdOOzgd09MB36TP82-9AROhb8CcvcqAm02PzBelB9sXhMUYvDsrcsy0MoNwfs4Em4TFqpBwsdHCV1DN5fR3zlmj2mKZHaNYdlf6qlgdTx0PBizCg1uxhfoqQigPKokzQqg"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-slate-500 text-white text-[10px] font-bold uppercase px-2 py-1 rounded shadow-sm">Out of Stock</span>
+<span class="bg-slate-900/80 text-white text-[10px] font-bold uppercase px-2 py-1 rounded backdrop-blur-sm">Grade 7075-T6</span>
+</div>
+<div class="absolute inset-0 bg-slate-900/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-white text-slate-900 px-4 py-2 rounded-lg text-xs font-bold shadow-xl">Notify Restock</button>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white leading-tight">High-Strength Rods 7075</h4>
+<p class="text-xs text-slate-500 mt-1">Ref: RD-7075-D050-6000</p>
+</div>
+<button class="text-slate-300 hover:text-primary transition-colors">
+<span class="material-icons">favorite_border</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Diameter</p>
+<p class="text-sm font-semibold">50 mm</p>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Length</p>
+<p class="text-sm font-semibold">6000 mm</p>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-5 mt-auto">
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Estimated Pricing</p>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-bold text-slate-500">$3,850</span>
+<span class="text-[10px] text-slate-500">/ Ton</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Lead Time</p>
+<p class="text-sm font-bold text-orange-500">2-3 Weeks</p>
+</div>
+</div>
+<div class="mt-6 flex gap-2">
+<button class="flex-1 bg-slate-200 dark:bg-slate-800 text-slate-500 py-2.5 rounded-lg text-sm font-bold cursor-not-allowed">Pre-Order Only</button>
+<button class="px-3 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors">
+<span class="material-icons text-[20px] pt-1">mail</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Material Card 4 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="Aluminum industrial square bar extrusion" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx3OPfAEOfZ_9Wzz0g-uvW-bSDrMasy0LcvVmilwyB1tG0x_gbIdP_bQyOaSMuk6MwBxY6KzS3AQY5RVIH38zOT82dykMm3Abo_Xd2LaxmVqKl060nQnQTRTosmvReRlTFowJmuMSh2cGvJSpiRcIIKR8VlwmoqxYdVd8Drq_HK2o-xWFEqyn0UrQ4fPklDLMrkmmAnDCCDOCFwVF5KMLubYiGK2jx6w06jvuoH271drOD4f2XZdrXcSa_K-lq1RxoTCZbNfFEOQ0"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-green-500 text-white text-[10px] font-bold uppercase px-2 py-1 rounded shadow-sm">In Stock</span>
+<span class="bg-slate-900/80 text-white text-[10px] font-bold uppercase px-2 py-1 rounded backdrop-blur-sm">Grade 6063-T5</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white leading-tight">Architectural Profile 40x40</h4>
+<p class="text-xs text-slate-500 mt-1">Ref: EX-6063-SQ40</p>
+</div>
+<button class="text-slate-300 hover:text-primary transition-colors">
+<span class="material-icons">favorite_border</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Profile</p>
+<p class="text-sm font-semibold">T-Slot Square</p>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Surface</p>
+<p class="text-sm font-semibold">Mill Finish</p>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-5 mt-auto">
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Current Quote</p>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-bold text-primary">$4.20</span>
+<span class="text-[10px] text-slate-500">/ Meter</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Available</p>
+<p class="text-sm font-bold text-slate-700 dark:text-slate-300">2,400 M</p>
+</div>
+</div>
+<div class="mt-6 flex gap-2">
+<button class="flex-1 bg-primary text-white py-2.5 rounded-lg text-sm font-bold hover:bg-blue-600 transition-colors">Add to Quote</button>
+<button class="px-3 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors">
+<span class="material-icons text-[20px] pt-1">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / Status Info -->
+<div class="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-t border-slate-200 dark:border-slate-800 pt-8">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-xs text-slate-500 font-medium italic">Price data updated 4 minutes ago</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-icons text-[16px] text-slate-400">lock</span>
+<span class="text-xs text-slate-500 font-medium">Encrypted Enterprise Portal</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-xs font-bold shadow-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-slate-600 dark:text-slate-400 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-slate-600 dark:text-slate-400 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Details &amp; Ordering | Alumix Wholesale</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#137fec",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+                "neutral-light": "#e2e8f0",
+                "neutral-dark": "#1e293b",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<!-- Header / Navigation -->
+<header class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-primary/10 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<div class="bg-primary w-8 h-8 rounded flex items-center justify-center">
+<span class="material-icons text-white text-xl">layers</span>
+</div>
+<span class="text-xl font-bold tracking-tight">ALUMIX<span class="text-primary text-sm">PRO</span></span>
+</div>
+<div class="hidden md:flex flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<span class="material-icons text-sm">search</span>
+</span>
+<input class="block w-full pl-10 pr-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary" placeholder="Search profiles, alloys, or SKU..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex flex-col items-end mr-4">
+<span class="text-xs text-slate-500">Regional Sales Hub</span>
+<span class="text-sm font-semibold">+1 (800) 555-ALUM</span>
+</div>
+<div class="relative">
+<span class="material-icons text-slate-600 dark:text-slate-300">shopping_cart</span>
+<span class="absolute -top-2 -right-2 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-icons text-xl">account_circle</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Category Navigation Tabs -->
+<nav class="flex flex-wrap gap-4 mb-8">
+<button class="flex items-center gap-3 px-6 py-4 bg-white dark:bg-slate-800 border-2 border-primary rounded-xl shadow-sm transition-all group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-icons">texture</span>
+</div>
+<div class="text-left">
+<div class="text-xs font-semibold text-primary uppercase tracking-wider">Finish Type</div>
+<div class="font-bold">Wooden Finish</div>
+</div>
+</button>
+<button class="flex items-center gap-3 px-6 py-4 bg-white dark:bg-slate-800 border-2 border-transparent hover:border-slate-200 dark:hover:border-slate-700 rounded-xl shadow-sm transition-all group">
+<div class="w-12 h-12 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-slate-500">
+<span class="material-icons">vibration</span>
+</div>
+<div class="text-left">
+<div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Finish Type</div>
+<div class="font-bold">Silver/Mill Finish</div>
+</div>
+</button>
+<button class="flex items-center gap-3 px-6 py-4 bg-white dark:bg-slate-800 border-2 border-transparent hover:border-slate-200 dark:hover:border-slate-700 rounded-xl shadow-sm transition-all group">
+<div class="w-12 h-12 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-slate-500">
+<span class="material-icons">palette</span>
+</div>
+<div class="text-left">
+<div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Finish Type</div>
+<div class="font-bold">Colored/Powder</div>
+</div>
+</button>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Side: Visuals and Specs -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Image Gallery -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm">
+<div class="aspect-video relative overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-900 mb-4">
+<img class="w-full h-full object-cover" data-alt="Close up of wooden finish aluminum profiles stacked" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3daSayx5ikJn3I8t1eIfvLuylQ9IKV584b5qUMYkP0-EXdHcdcp3I1LfRFB1z0LrbFNmoclRjAgk2bVRWjzTfgXLggyIXJhFEU_sTWjjsR9QBv4nhUi3RqSyed2lvzEl4x1Ik_zqjdk7BDeBvNgazvr3xs9AwzYBejSXJjpgiIbwgDDCbVT5JJauK6j7FAvfEFbnEk_9PnNINO7bpteKohSLDr5YyxXjmN2scpOcmP_FYZYU5tnIGv2I7QiAcw--A-i3_NFNMo5A"/>
+<div class="absolute top-4 left-4">
+<span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg">
+<span class="material-icons text-xs">check_circle</span>
+                                IN STOCK
+                            </span>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-4">
+<div class="aspect-square rounded-md ring-2 ring-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Main view of wooden aluminum tube" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPiOcNwVUOe6xOLPP_miep9Zacnvure8P9o2kMmtDDe7K0N7UaNmUbDUEw63lrCCAY4GZ-END0bK7UOpQhFGG2R_tOEypE7OmPnmVU2YzBkX-73Sq4n9ym-c3OVbP_5QIWdDy-zGFBqhPbiOyB7fG-n_ibFaO5TaYCyd1yL9cZxlUCexEcimEx3YthgQbVIkPNe6iVla6yYHtrtNs0rhAp0xSR_yE4hbwS8kHFv2qE8v4q5mnLrvhM7C2al6rws60owfS13dgubjo"/>
+</div>
+<div class="aspect-square rounded-md overflow-hidden opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Technical drawing cross section profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0cuVm3I-PXDi0qDXH7obdXl2kV4eIL9Q7rnMk0XtJ94z4jddTwJVHBwyxkcrdjOYRMOCKG9GLpsGHCFHlIjMHDTajILuSVzXSODmutTJtJm-ITSXQymIghNvwsw0JO52X2OvDnJfgjnfbU9qFJxxLLXo5JIkYQr0vekXeLDGoOqUi8GVjLVtcG9ADYhcZ9XtSrxN7Z4nGOz1kgvZOtcBjKoNZoYUKiYyc8gRVdlzQ7K8KMeoBMhc3T8I-dORJKzPk9EBRsIEZnZY"/>
+</div>
+<div class="aspect-square rounded-md overflow-hidden opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Aluminum extrusions factory floor detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwCW2Teg-Tem5S-StsmppKl8gM5JBGanii-5k4KudUN6BfQTbTmLiQNccIU-DjoAUsBcKQDZUTKnTFD08huH-Ja8wIcqJc04brIErnn5Cr5TZj05J0wOm0IbFPF5Ej32FxbwtgWqVO3R3lzo4g2B5KjleezMi_3464bsWYhD5fUwLZpzCTZmpzE_E9wNttARFQ8jZcJ2Y8-bT8F37rGbBj7Lz5m_Y2nd_uyrY2wjlRhArRIylXlTp0u01gQem-2QaCmpsRcqdvb8k"/>
+</div>
+<div class="aspect-square rounded-md overflow-hidden opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Close up of wood grain texture on metal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdXH2rBQANx10JNoAQ76orgHjWV2iORbP8ioBVhKZX3WRe7rPlQWPf9C0BVPLEpoRgsbyR_CiiNqd_HnfgnQjhZ42Cw6EGB82fJpHPH3iPZc-jdcXrg6NHLPAuNEguUGOh8BIismnj1MM_BZFywxiX6QO-CqmQ9Tdt4uq1Hm66u9I97A84-XhwmzGK2FtlTwr6utFnVzAJYaK1rqoWKnwC23WrX3CyTlxCUZF85WNeXxgR-YKHRLIkqvQds22_XRowL7iQhZa9W28"/>
+</div>
+<div class="aspect-square rounded-md bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-400">
+<span class="material-icons">more_horiz</span>
+</div>
+</div>
+</div>
+<!-- Product Content -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-sm">
+<div class="mb-6">
+<h1 class="text-3xl font-bold mb-2">6063-T5 Square Aluminum Tube</h1>
+<p class="text-slate-500 dark:text-slate-400">Premium Walnut Wood-Effect Powder Coating | SKU: AL-6063-WLT-SQR</p>
+</div>
+<div class="prose dark:prose-invert max-w-none mb-8">
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Our wooden finish aluminum profiles combine the natural beauty of wood with the structural strength and durability of aluminum. Perfect for architectural cladding, decorative screens, and premium furniture construction. The 6063 alloy offers excellent corrosion resistance and superior surface finish quality.
+                        </p>
+</div>
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-icons text-primary">settings_input_component</span>
+                        Technical Specifications
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+<div class="flex justify-between py-3 border-b border-slate-100 dark:border-slate-700">
+<span class="text-slate-500 font-medium">Alloy Grade</span>
+<span class="font-bold">6063</span>
+</div>
+<div class="flex justify-between py-3 border-b border-slate-100 dark:border-slate-700">
+<span class="text-slate-500 font-medium">Temper</span>
+<span class="font-bold">T5 (Standard)</span>
+</div>
+<div class="flex justify-between py-3 border-b border-slate-100 dark:border-slate-700">
+<span class="text-slate-500 font-medium">Dimensions</span>
+<span class="font-bold">50mm x 50mm</span>
+</div>
+<div class="flex justify-between py-3 border-b border-slate-100 dark:border-slate-700">
+<span class="text-slate-500 font-medium">Wall Thickness</span>
+<span class="font-bold">2.0 mm</span>
+</div>
+<div class="flex justify-between py-3 border-b border-slate-100 dark:border-slate-700">
+<span class="text-slate-500 font-medium">Weight per Meter</span>
+<span class="font-bold">1.037 kg/m</span>
+</div>
+<div class="flex justify-between py-3 border-b border-slate-100 dark:border-slate-700">
+<span class="text-slate-500 font-medium">Length (Standard)</span>
+<span class="font-bold">5800 mm</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Sticky Order Section -->
+<div class="lg:col-span-4">
+<div class="sticky top-24 space-y-6">
+<div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-primary/5">
+<div class="mb-6">
+<div class="text-sm text-slate-500 mb-1">Price per KG (Wholesale)</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-black text-slate-900 dark:text-white">$4.85</span>
+<span class="text-slate-500 font-medium">USD</span>
+</div>
+<p class="text-xs text-green-600 font-medium mt-1 italic">Save 15% on orders over 500kg</p>
+</div>
+<div class="space-y-4 mb-8">
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase mb-2 tracking-wide">Select Finish Variant</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="aspect-square rounded border-2 border-primary bg-slate-100" title="Dark Walnut"></button>
+<button class="aspect-square rounded border border-slate-200 bg-amber-800" title="Teak"></button>
+<button class="aspect-square rounded border border-slate-200 bg-orange-200" title="Oak"></button>
+<button class="aspect-square rounded border border-slate-200 bg-amber-200" title="Pine"></button>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase mb-2 tracking-wide">Quantity &amp; Unit</label>
+<div class="flex gap-2">
+<input class="flex-1 rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 focus:ring-primary focus:border-primary" type="number" value="100"/>
+<select class="rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+<option>kg</option>
+<option>meters</option>
+<option>pieces</option>
+</select>
+</div>
+</div>
+</div>
+<div class="space-y-3 mb-8">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Subtotal</span>
+<span class="font-semibold">$485.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Est. Shipping (2-3 days)</span>
+<span class="font-semibold text-primary">Free</span>
+</div>
+<div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center">
+<span class="font-bold text-lg">Total</span>
+<span class="text-2xl font-black text-primary">$485.00</span>
+</div>
+</div>
+<div class="space-y-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-icons">shopping_cart</span>
+                                ADD TO BULK ORDER
+                            </button>
+<button class="w-full bg-white dark:bg-slate-700 border-2 border-slate-100 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600 font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2">
+<span class="material-icons text-slate-400">description</span>
+                                REQUEST CUSTOM QUOTE
+                            </button>
+</div>
+<div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-700 flex items-center gap-4 text-xs text-slate-400">
+<div class="flex items-center gap-1">
+<span class="material-icons text-sm">verified</span>
+                                Certified Quality
+                            </div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-sm">local_shipping</span>
+                                Global Logistics
+                            </div>
+</div>
+</div>
+<!-- Volume Discounts Card -->
+<div class="bg-primary/5 rounded-xl p-4 border border-primary/10">
+<h4 class="text-xs font-bold text-primary uppercase mb-3 flex items-center gap-2">
+<span class="material-icons text-sm">trending_down</span>
+                            Volume Discount Tiers
+                        </h4>
+<ul class="space-y-2">
+<li class="flex justify-between text-sm">
+<span class="text-slate-600 dark:text-slate-400">100 - 499 kg</span>
+<span class="font-medium">$4.85 / kg</span>
+</li>
+<li class="flex justify-between text-sm bg-primary/10 -mx-4 px-4 py-1">
+<span class="text-slate-900 dark:text-white font-semibold">500 - 1,999 kg</span>
+<span class="text-primary font-bold">$4.12 / kg</span>
+</li>
+<li class="flex justify-between text-sm">
+<span class="text-slate-600 dark:text-slate-400">2,000+ kg</span>
+<span class="font-medium">$3.75 / kg</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Material Properties Section -->
+<section class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
+<div class="text-primary mb-4">
+<span class="material-icons text-4xl">eco</span>
+</div>
+<h3 class="text-lg font-bold mb-2">Sustainable &amp; Recyclable</h3>
+<p class="text-slate-500 text-sm leading-relaxed">Our aluminum is 100% recyclable. The wooden finish uses VOC-free powder coatings, making it an eco-friendly alternative to real timber.</p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
+<div class="text-primary mb-4">
+<span class="material-icons text-4xl">shield</span>
+</div>
+<h3 class="text-lg font-bold mb-2">Maximum Durability</h3>
+<p class="text-slate-500 text-sm leading-relaxed">Resistant to UV rays, moisture, and corrosion. Unlike wood, it will not warp, rot, or require periodic painting or sealing.</p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
+<div class="text-primary mb-4">
+<span class="material-icons text-4xl">construction</span>
+</div>
+<h3 class="text-lg font-bold mb-2">Easy Installation</h3>
+<p class="text-slate-500 text-sm leading-relaxed">Lightweight material ensures reduced transport costs and faster installation on-site. Compatible with standard fixing systems.</p>
+</div>
+</section>
+</main>
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 mt-20 py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-6">
+<div class="bg-primary w-6 h-6 rounded flex items-center justify-center">
+<span class="material-icons text-white text-xs">layers</span>
+</div>
+<span class="text-lg font-bold">ALUMIX</span>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">Leading the industry in precision aluminum extrusion and advanced surface finishes since 1994.</p>
+</div>
+<div>
+<h4 class="font-bold mb-4">Resources</h4>
+<ul class="text-slate-500 text-sm space-y-2">
+<li><a class="hover:text-primary transition-colors" href="#">Safety Data Sheets (MSDS)</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Technical Drawings (CAD)</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Extrusion Handbook</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Case Studies</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4">Company</h4>
+<ul class="text-slate-500 text-sm space-y-2">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Manufacturing Facility</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Quality Control</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact Support</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4">Newsletter</h4>
+<p class="text-slate-500 text-sm mb-4">Get updates on commodity pricing and new profiles.</p>
+<div class="flex gap-2">
+<input class="flex-1 rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm" placeholder="Email" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg">
+<span class="material-icons text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-slate-400 text-xs">© 2024 Alumix Global Industrial. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-primary transition-colors text-xs" href="#">Privacy Policy</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-xs" href="#">Terms of Wholesale</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-xs" href="#">Export Compliance</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
